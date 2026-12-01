@@ -1,0 +1,46 @@
+/* Each project stays readable; the one-second overlay is purely decorative. */
+#case-rag{--assembly-color:#73ddff;--assembly-rgb:115,221,255}
+#case-jobradar{--assembly-color:#b49aff;--assembly-rgb:180,154,255}
+#case-routelab{--assembly-color:#5ce5df;--assembly-rgb:92,229,223}
+#case-codeboost{--assembly-color:#ffb4d2;--assembly-rgb:255,180,210}
+.hawkeye-story .project-card{transition:opacity .55s ease,translate .55s ease,border-color .35s ease,box-shadow .45s ease}
+.hawkeye-story .project-card:is(:hover,:focus-within){z-index:6;translate:0 -6px;border-color:var(--assembly-color);box-shadow:0 25px 70px rgba(0,0,0,.48),0 0 36px rgba(var(--assembly-rgb),.2),inset 0 0 0 1px rgba(var(--assembly-rgb),.18)}
+.hawkeye-story .project-card:is(:hover,:focus-within) .project-visual img{scale:1.065;filter:saturate(1.12) contrast(1.06)}
+.hawkeye-story .project-card:is(:hover,:focus-within) h3{color:#fff;text-shadow:0 0 24px rgba(var(--assembly-rgb),.48)}
+.hawkeye-story .project-card .project-visual img{transition:scale 1s cubic-bezier(.2,.7,.2,1),filter 1s ease}
+.hawkeye-story .project-visual::after{content:"";position:absolute;z-index:1;inset:0;width:44%;background:linear-gradient(90deg,transparent,rgba(var(--assembly-rgb),.25),rgba(255,255,255,.4),transparent);filter:blur(10px);transform:translateX(-240%) skewX(-20deg);pointer-events:none}
+.hawkeye-story .project-visual figcaption{z-index:2}
+.hawkeye-story .project-card.is-assembling .project-visual::after{animation:projectImageSweep 1.05s cubic-bezier(.15,.6,.2,1) both}
+.project-assemble{position:absolute;z-index:8;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;overflow:hidden;border-radius:inherit;background:radial-gradient(circle at 50% 45%,rgba(var(--assembly-rgb),.2),rgba(5,10,25,.94) 59%,rgba(5,10,25,.99));color:#fff;opacity:0;visibility:hidden;pointer-events:none;isolation:isolate}
+.project-assemble::before,.project-assemble::after{content:"";position:absolute;inset:9%;border:1px solid rgba(var(--assembly-rgb),.3);border-radius:50%;opacity:0;transform:scale(.3);pointer-events:none}
+.project-assemble::after{inset:17%;border-style:dashed;animation-delay:.1s}
+.project-assemble-kicker{position:relative;z-index:1;font-size:11px;font-weight:800;letter-spacing:.28em;color:var(--assembly-color);text-transform:uppercase}
+.project-assemble-title{position:relative;z-index:1;display:block;width:min(90%,780px);text-align:center;font-family:'Barlow Condensed',Impact,sans-serif;font-size:clamp(42px,6.2vw,82px);font-weight:900;line-height:.95;text-transform:uppercase;text-shadow:0 0 30px rgba(var(--assembly-rgb),.6)}
+.project-assemble-letter{display:inline-block;white-space:pre;opacity:0;transform:translate(var(--scatter-x),var(--scatter-y)) rotate(var(--scatter-rotation)) scale(.45);filter:blur(9px);will-change:transform,filter,opacity}
+.project-assemble-line{position:absolute;left:0;right:0;top:50%;height:2px;background:linear-gradient(90deg,transparent,var(--assembly-color),#fff,var(--assembly-color),transparent);box-shadow:0 0 30px var(--assembly-color);opacity:0;transform:scaleX(0);pointer-events:none}
+.project-card.is-assembling .project-assemble{visibility:visible;animation:projectVeil 1.05s ease both}
+.project-card.is-assembling .project-assemble::before,.project-card.is-assembling .project-assemble::after{animation:projectReticle 1s ease-out both}
+.project-card.is-assembling .project-assemble-letter{animation:projectGlyph .83s cubic-bezier(.16,.75,.24,1) var(--letter-delay) both}
+.project-card.is-assembling .project-assemble-line{animation:projectScan 1s ease-out both}
+.project-card.is-assembling .project-main,.project-card.is-assembling .project-metric{animation:projectContent 1.05s ease both}
+@keyframes projectVeil{0%{opacity:0}10%,68%{opacity:1}100%{opacity:0}}
+@keyframes projectGlyph{0%{opacity:0;transform:translate(var(--scatter-x),var(--scatter-y)) rotate(var(--scatter-rotation)) scale(.45);filter:blur(9px)}20%{opacity:1}78%,100%{opacity:1;transform:translate(0,0) rotate(0) scale(1);filter:blur(0)}}
+@keyframes projectReticle{0%{opacity:0;transform:scale(.3) rotate(-20deg)}30%{opacity:.7}100%{opacity:0;transform:scale(1.6) rotate(25deg)}}
+@keyframes projectScan{0%,20%{opacity:0;transform:scaleX(0)}54%{opacity:1;transform:scaleX(1)}100%{opacity:0;transform:scaleX(1)}}
+@keyframes projectImageSweep{0%,5%{transform:translateX(-240%) skewX(-20deg);opacity:0}20%{opacity:1}100%{transform:translateX(550%) skewX(-20deg);opacity:0}}
+@keyframes projectContent{0%,38%{opacity:.5;filter:blur(3px);transform:translateY(8px)}100%{opacity:1;filter:blur(0);transform:translateY(0)}}
+@media(max-width:740px){.project-assemble-title{font-size:clamp(36px,9vw,58px)}.project-assemble-kicker{font-size:9px}.project-assemble{gap:10px}}
+@media(prefers-reduced-motion:reduce){.project-assemble{display:none}.hawkeye-story .project-card:is(:hover,:focus-within){translate:0 0}.hawkeye-story .project-card .project-visual img{transition:none}.project-card.is-assembling .project-main,.project-card.is-assembling .project-metric{animation:none}}
+
+/* Project destinations read as actions, with the live product first when present. */
+.hawkeye-story .project-links{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 3px}
+.hawkeye-story .project-card .project-links .project-action{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;margin:0;padding:10px 15px;border:1px solid var(--assembly-color);border-radius:5px;font-size:11px;font-weight:900;letter-spacing:.09em;line-height:1.2;text-decoration:none;white-space:nowrap;transition:transform .25s ease,box-shadow .25s ease,background .25s ease,color .25s ease}
+.hawkeye-story .project-card .project-links .project-action::after{content:"↗";font-size:18px;font-weight:600;line-height:.7;transition:transform .25s ease}
+.hawkeye-story .project-card .project-links .project-action:hover::after,.hawkeye-story .project-card .project-links .project-action:focus-visible::after{transform:translate(2px,-2px)}
+.hawkeye-story .project-card .project-links .project-action-primary{background:var(--assembly-color);color:#061425;box-shadow:0 9px 25px rgba(var(--assembly-rgb),.22)}
+.hawkeye-story .project-card .project-links .project-action-primary:hover,.hawkeye-story .project-card .project-links .project-action-primary:focus-visible{background:#fff;color:#061425;box-shadow:0 12px 35px rgba(var(--assembly-rgb),.42);transform:translateY(-3px)}
+.hawkeye-story .project-card .project-links .project-action-secondary{background:rgba(var(--assembly-rgb),.08);color:#f4ecff}
+.hawkeye-story .project-card .project-links .project-action-secondary:hover,.hawkeye-story .project-card .project-links .project-action-secondary:focus-visible{background:rgba(var(--assembly-rgb),.2);color:#fff;box-shadow:0 10px 25px rgba(var(--assembly-rgb),.18);transform:translateY(-3px)}
+.hawkeye-story .project-card .project-links .project-action:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media(max-width:520px){.hawkeye-story .project-card .project-links .project-action{flex:1;min-width:125px;font-size:10px;padding:10px 12px}}
+@media(prefers-reduced-motion:reduce){.hawkeye-story .project-card .project-links .project-action,.hawkeye-story .project-card .project-links .project-action::after{transition:none}}

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://thakshil.github.io/sitemap.xml

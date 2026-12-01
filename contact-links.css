@@ -1,0 +1,11 @@
+.contact-addresses .contact-linkedin{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 19px;border:1px solid rgba(197,225,251,.25);border-radius:4px;background:rgba(6,19,42,.7)}
+.contact-addresses .contact-linkedin:hover,.contact-addresses .contact-linkedin:focus-within{border-color:#87e5f6;background:rgba(28,80,112,.45)}
+.contact-addresses .contact-linkedin a{flex:1;min-width:0;padding:0;border:0;background:none}
+.contact-addresses .contact-linkedin a:hover,.contact-addresses .contact-linkedin a:focus-visible{border:0;background:none}
+.contact-addresses .copy-linkedin{flex:none;min-height:38px;padding:8px 11px;border:1px solid #8fe8f8;border-radius:3px;background:#70dff4;color:#04101b;font:inherit;font-size:12px;font-weight:800;cursor:pointer}
+.contact-addresses .copy-linkedin:hover,.contact-addresses .copy-linkedin:focus-visible{background:#b9f3fc;outline:2px solid #b9f3fc;outline-offset:2px}
+@media(max-width:400px){.contact-addresses .contact-linkedin{padding:14px;gap:8px}.contact-addresses .copy-linkedin{font-size:11px;padding:7px}}
+.contact-addresses a.contact-whatsapp{border-color:rgba(72,210,131,.56);background:linear-gradient(135deg,rgba(6,45,43,.92),rgba(7,29,43,.78))}
+.contact-addresses a.contact-whatsapp:hover,.contact-addresses a.contact-whatsapp:focus-visible{border-color:#72eda2;background:linear-gradient(135deg,rgba(11,69,52,.96),rgba(10,43,50,.9))}
+.contact-whatsapp-hint{display:inline-flex;align-items:center;gap:8px;margin-top:5px;color:#81efaa;font-size:14px;font-weight:800}
+.contact-whatsapp-hint svg{flex:none}
